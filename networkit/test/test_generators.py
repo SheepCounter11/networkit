@@ -160,6 +160,10 @@ class TestGraph(unittest.TestCase):
         g.setTheoreticalSplit(False)
         self.assertEqual(g.generate().numberOfNodes(), 100)
 
+    def testLFRGeneratorEmptyDegreeSequence(self):
+        g = nk.generators.LFRGenerator(0)
+        g.setDegreeSequence([])
+
     def testLFRGenerator(self):
         g = nk.generators.LFRGenerator(5)
         g.setDegreeSequence([0, 0, 0, 0, 0])
